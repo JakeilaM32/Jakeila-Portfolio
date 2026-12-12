@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!-- FINAL PROJECT: this site started as my midterm portfolio and was improved for the final.
+     What changed for the final:
+       - CSS moved to its own file (style.css) and JavaScript added (script.js)
+       - Responsive layout with flexbox and grid, plus a phone menu (Module 6: screen sizes)
+       - More accessibility: aria labels, live error messages, color contrast, dark mode
+       - Interactive features: form validation, password strength checker, theme toggle -->
+<html lang="en">
+<head>
+  <!-- <head> holds information ABOUT the page; it is not shown on the page. -->
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens instead of shrinking to a tiny desktop view -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO: search engines show this description under the page title -->
+  <meta name="description" content="Portfolio of Jakeila Mesidor | Cybersecurity major | Fraud Analyst.">
+  <title>Jakeila Mesidor | Cybersecurity Portfolio</title>
+  <!-- External style sheet: all the CSS now lives in style.css -->
+  <link rel="stylesheet" href="style.css">
+  <!-- "defer" loads the script after the HTML is read, so it can find every element -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Accessibility: keyboard users press Tab once to jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== HEADER: site name, navigation, and theme button ===== -->
+  <header class="site-header">
+    <div class="header-bar">
+      <!-- The site name links back to the top of the page -->
+      <a class="logo" href="#top">JM</a>
+
+      <!-- Phone menu button: only shows on small screens (see style.css).
+           aria-expanded tells screen readers if the menu is open or closed. -->
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">
+        &#9776; Menu
+      </button>
+
+      <!-- <nav> marks the navigation links; aria-label names it for screen readers -->
+      <nav id="main-nav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#tips">Security Tips</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Dark mode button: script.js switches the color theme when clicked -->
+      <button class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark mode</button>
+    </div>
+
+    <!-- Hero area: photo and intro side by side (flexbox), stacked on phones -->
+    <div class="hero" id="top">
+      <!-- alt text describes the image for people who cannot see it -->
+      <img class="headshot" src="headshot.jpg" alt="Headshot of Jakeila Mesidor" width="180" height="180">
+      <div>
+        <!-- Only ONE h1 per page, so the heading order stays logical -->
+        <h1>Jakeila Mesidor</h1>
+        <p class="tagline">Cybersecurity major &#124; Fraud analyst &#124; Graduating May 2027</p>
+        <a class="button" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN: the primary content of the page ===== -->
+  <main id="main-content">
+
+    <!-- ----- ABOUT SECTION ----- -->
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About me</h2>
+      <!-- <strong> marks important text, <em> adds emphasis -->
+      <p>I am a <strong>senior at Florida Memorial University</strong> studying
+         <strong>Cybersecurity</strong>. By day I work as a fraud analyst at
+         reservations.ai, where I investigate my company's transactions across the world
+         and run investigations to determine <em>if</em> they are fraud, and
+         <em>why</em>.</p>
+      <!-- &amp; displays the & symbol safely -->
+      <p>I am looking for a role where I can protect people &amp; businesses from fraud and cyber threats.</p>
+    </section>
+
+    <!-- ----- SKILLS SECTION: shown as a CSS grid of cards ----- -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills &amp; coursework</h2>
+      <!-- Still a list in the HTML (good for screen readers), but style.css
+           turns it into a grid that changes columns with the screen size -->
+      <ul class="skills-grid">
+        <li class="card">Python</li>
+        <li class="card">HTML, CSS &amp; JavaScript</li>
+        <li class="card">Networking basics</li>
+        <li class="card">Computer security</li>
+        <li class="card">Artificial intelligence</li>
+        <li class="card">Fraud investigations</li>
+      </ul>
+    </section>
+
+    <!-- ----- EXPERIENCE SECTION: two articles side by side (flexbox) ----- -->
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+
+      <div class="two-columns">
+        <!-- <article> is self-contained content that could stand alone -->
+        <article class="card">
+          <h3>Fraud Analyst, reservations.ai</h3>
+          <p>My investigations follow three steps:</p>
+          <!-- <ol> is a numbered list because the ORDER matters -->
+          <ol>
+            <li>Review all transactions.</li>
+            <li>Build an investigation to decide if it is fraud and why.</li>
+            <li>Call hotels and suppliers to flag fraudulent charges and recover losses.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>Summer mentorship, Florida Memorial University</h3>
+          <!-- <ul> is a bulleted list because the order does NOT matter -->
+          <ul>
+            <li>Mentor: Dr. Zhang Ming</li>
+            <li>Topic: How cybersecurity impacts HBCUs</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- <aside> holds side content that is not the main topic -->
+      <aside>
+        <p><strong>Open to:</strong> Roles in fraud prevention and cybersecurity.</p>
+      </aside>
+    </section>
+
+    <!-- ----- SECURITY TIPS SECTION ----- -->
+    <section id="tips" aria-labelledby="tips-heading">
+      <h2 id="tips-heading">Security tips</h2>
+
+      <div class="two-columns">
+        <article class="card">
+          <h3>Three signs a transaction may be fraud</h3>
+          <p>Fraud often hides in small details that do not match. Here are just three
+             points that I look for when investigating:</p>
+          <ul>
+            <li>No digital footprint</li>
+            <li>When the transaction was made</li>
+            <li>How the transaction was made / IP address</li>
+          </ul>
+          <!-- External link opens in a new tab; rel="noopener" is a security best practice -->
+          <p>Learn more at <a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">CISA's Secure Our World</a>.</p>
+        </article>
+
+        <!-- NEW FOR FINAL: interactive password strength checker (see script.js).
+             The password is only checked in the browser; it is never sent or saved. -->
+        <article class="card">
+          <h3>Try it: password strength checker</h3>
+          <label for="password-check">Type a practice password</label>
+          <input type="password" id="password-check" autocomplete="off" aria-describedby="strength-text">
+          <!-- The bar and text update as you type -->
+          <div class="strength-meter" aria-hidden="true"><div id="strength-bar"></div></div>
+          <!-- aria-live makes screen readers announce the result when it changes -->
+          <p id="strength-text" aria-live="polite">Start typing to see how strong it is.</p>
+          <p class="note">Tip: use at least 12 characters with upper and lower case letters, numbers, and symbols.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ----- CONTACT SECTION: form with JavaScript validation ----- -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact me</h2>
+
+      <div class="two-columns">
+        <!-- novalidate turns off the browser's pop-ups so script.js can show
+             its own clear error messages under each field -->
+        <form id="contact-form" action="#" method="post" novalidate>
+          <!-- <fieldset> and <legend> group related fields (accessibility) -->
+          <fieldset>
+            <legend>Send a message</legend>
+
+            <!-- Every input needs a <label>. for="..." must match the input's id -->
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" required aria-describedby="name-error">
+            <!-- Error messages start empty; script.js fills them in -->
+            <p class="error" id="name-error" aria-live="polite"></p>
+
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" required aria-describedby="email-error">
+            <p class="error" id="email-error" aria-live="polite"></p>
+
+            <!-- Drop-down menu -->
+            <label for="reason">Reason for contacting me</label>
+            <select id="reason" name="reason">
+              <option value="job">Job opportunity</option>
+              <option value="mentor">Mentorship</option>
+              <option value="question">Question</option>
+            </select>
+
+            <!-- Radio buttons. Same name means only one can be picked -->
+            <p>Preferred reply method:</p>
+            <input type="radio" id="reply-email" name="reply" value="email" checked>
+            <label for="reply-email">Email</label>
+            <input type="radio" id="reply-phone" name="reply" value="phone">
+            <label for="reply-phone">Phone</label>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" maxlength="500" aria-describedby="message-count message-error"></textarea>
+            <!-- Character counter updates as the user types -->
+            <p class="note" id="message-count">0 / 500 characters</p>
+            <p class="error" id="message-error" aria-live="polite"></p>
+
+            <button type="submit">Send message</button>
+            <!-- Success message appears here after the form passes validation -->
+            <p class="success" id="form-success" aria-live="polite"></p>
+          </fieldset>
+        </form>
+
+        <!-- <address> is for contact information -->
+        <address class="card">
+          <h3>Reach me directly</h3>
+          University email: <a href="mailto:Jmes1117@fmu.edu">Jmes1117@fmu.edu</a><br>
+          Personal email: <a href="mailto:Jakeilamesidor8@gmail.com">Jakeilamesidor8@gmail.com</a><br>
+          Phone: <a href="tel:+18633461056">863-346-1056</a><br>
+          Florida Memorial University, Miami Gardens, FL
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <!-- Back-to-top button: script.js shows it after you scroll down -->
+  <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">&#8593;</a>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <!-- &copy; displays the copyright symbol; script.js fills in the current year -->
+    <p>&copy; <span id="year">2026</span> Jakeila Mesidor</p>
+  </footer>
+</body>
+</html>
